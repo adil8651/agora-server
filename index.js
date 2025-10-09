@@ -40,8 +40,8 @@ const PORT = process.env.PORT || 5000;
 app.get("/token", (req, res) => {
   const channelName = req.query.channel || "demo-channel";
   const uid = req.query.uid
-    ? Number(req.query.uid)
-    : Math.floor(Math.random() * 100000);
+    ? String(req.query.uid)
+    : "user_" + Math.floor(Math.random() * 100000);
 
   const expirationInSeconds = 3600;
   const currentTimestamp = Math.floor(Date.now() / 1000);
